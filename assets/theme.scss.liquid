@@ -14341,3 +14341,31 @@ effects the :hover style. This forces the style to be applied.
   .open_gl_quick_view #content_quickview .product-single .product-single__info .product-form-qv .product-form__item--submit { margin-bottom: 8px; }
   .open_gl_quick_view #content_quickview .product-single .product-single__info .product-form-qv .qv-view-details { margin-top: 8px; }
 }
+
+/* Sold-out banner: an always-visible strip across the image of a sold-out product card.
+   Before this the only sign was the red button that shows on hover, so phones never saw it. */
+.item-product .thumbnail-container .badge-soldout {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  z-index: 2;
+  margin: 0;
+  padding: 9px 6px;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  background: rgba(34, 34, 34, 0.82);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .item-product .thumbnail-container .badge-soldout { padding: 6px 4px; font-size: 10px; letter-spacing: 0.12em; }
+}
+/* small sidebar thumbnails */
+.productlist__sidebar .item-product .thumbnail-container .badge-soldout { padding: 3px 2px; font-size: 8px; letter-spacing: 0.04em; }

@@ -584,6 +584,7 @@
                               {% endif %}
                             {% endfor %}
                           </a>
+                          {% render 'badge-sold-out', product: product %}
                           <div class="group-buttons">
                             {% if settings.wishlist_enable %}
                               {% include 'nov-wishlist' %}

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Always-visible "Sold Out" banner across the image of a sold-out product card.
+  Before this, a sold-out product was only recognisable by the red button that appears on hover.
+  Usage, inside .thumbnail-container: {% render 'badge-sold-out', product: product %}
+{%- endcomment -%}
+{%- unless product.available -%}
+  <span class="badge-soldout">Sold Out</span>
+{%- endunless -%}
