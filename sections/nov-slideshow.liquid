@@ -104,7 +104,21 @@
         data-arrows="{{ section.settings.arrows }}"
         data-dots="{{ section.settings.dots }}"
       >
+        {%- comment -%}
+          A slide that links to a collection which is not published on the Online Store (a "drafted"
+          collection, e.g. Furniture Bundles while it is switched off) is skipped, so the home page never
+          links to a 404. The slide comes back by itself once the collection is published again.
+          first_slide replaces forloop.first, so the hero / LCP hints stay on the first slide that is shown.
+        {%- endcomment -%}
+        {%- assign first_slide = true -%}
         {% for block in section.blocks %}
+          {%- assign slide_link = block.settings.slider_link | default: '' -%}
+          {%- if slide_link contains '/collections/' -%}
+            {%- assign slide_collection = slide_link | split: '/collections/' | last | split: '/' | first | split: '?' | first -%}
+            {%- unless slide_collection == blank or slide_collection == 'all' or slide_collection == 'vendors' or slide_collection == 'types' -%}
+              {%- if collections[slide_collection].id == blank -%}{%- continue -%}{%- endif -%}
+            {%- endunless -%}
+          {%- endif -%}
           {% if block.type == 'image' %}
             <div class="item image">
               <figure>
@@ -114,7 +128,7 @@
                     so it gets fetchpriority="high"; later slides load at low priority.
                   {%- endcomment -%}
                   {%- assign slide_mobile_image = block.settings.image_mobile -%}
-                  {%- if forloop.first -%}
+                  {%- if first_slide -%}
                     {%- comment -%}
                       Markers read by layout/theme.liquid to emit <link rel="preload"> tags in <head>:
                       LCPD = desktop image (min-width: 992px), LCPS = mobile image (max-width: 991px, only when set).
@@ -144,7 +158,7 @@
                         height="{{ block.settings.image.height }}"
                         class="image-entity"
                         alt="{{ block.settings.image.alt | default: 'slidershow' | escape }}"
-                        {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}
+                        {% if first_slide %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}
                       >
                     </picture>
                   {%- endcapture -%}
@@ -246,6 +260,7 @@
               </figure>
             </div>
           {% endif %}
+          {%- assign first_slide = false -%}
         {% endfor %}
       </div>
     {% endif %}

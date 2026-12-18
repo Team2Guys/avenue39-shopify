@@ -356,6 +356,11 @@ li:has(a[href*="furniture-bundles"]) .site-nav__link:hover {
       <ul class="site-nav" id="SiteNav">
         {% assign count_showmore = section.settings.show_more | plus: 0 %}
         {% for link in linklists[section.settings.vertical_menu].links %}
+          {%- comment -%} Same rule as snippets/site-nav.liquid: hide a menu item whose collection is not published {%- endcomment -%}
+          {%- if link.type == 'collection_link' -%}
+            {%- assign nav_collection_handle = link.object.handle -%}
+            {%- if collections[nav_collection_handle].id == blank -%}{%- continue -%}{%- endif -%}
+          {%- endif -%}
           {% assign isMega = false %}
           {% assign isIcon = false %}
           {% if forloop.index > count_showmore %}

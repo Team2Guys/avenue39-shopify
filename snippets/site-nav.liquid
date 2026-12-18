@@ -1,5 +1,14 @@
 <ul class="site-nav list--inline {{ nav_alignment }}" id="SiteNav">
   {% for link in linklists[section.settings.main_linklist].links %}
+    {%- comment -%}
+      A menu item whose collection is not published on the Online Store (a "drafted" collection) is hidden,
+      so the menu never links to a 404. It shows again by itself once the collection is published.
+    {%- endcomment -%}
+    {%- if link.type == 'collection_link' -%}
+      {%- comment -%} link.object still returns a drafted collection, so look it up by handle: that is blank unless published {%- endcomment -%}
+      {%- assign nav_collection_handle = link.object.handle -%}
+      {%- if collections[nav_collection_handle].id == blank -%}{%- continue -%}{%- endif -%}
+    {%- endif -%}
     {% assign isMega = false %}
     {% assign isIcon = false %}
     {% assign menu_id = forloop.index %}
