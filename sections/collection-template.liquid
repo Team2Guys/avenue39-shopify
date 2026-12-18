@@ -535,6 +535,15 @@
     </div>
     <div class="row">
       <div class="col-xl-3 col-lg-4 sidebar-filter{% if viewtype == 'rightsidebar' %} order-0 order-md-2{% endif %}">
+        {%- comment -%}
+          Default order: price low to high, unless the shopper picked a sort themselves.
+          Done here in Liquid, so it only applies while the whole result fits on one page (100 products);
+          larger collections keep the sort order set on the collection in Shopify admin.
+        {%- endcomment -%}
+        {%- assign default_price_sort = false -%}
+        {%- if collection.sort_by == blank and collection.products_count <= 100 -%}
+          {%- assign default_price_sort = true -%}
+        {%- endif -%}
         {% include 'collection-filters', results: collection %}
       </div>
       <div class="{% if viewtype == 'canvas' %}col-lg-12 col-md-12{% else %}col-xl-9 col-lg-8{% endif %}">
@@ -555,7 +564,11 @@
                 </div>
               {%- else -%}
                 <div id="product-grid" data-id="{{ section.id }}" class="row grid--view-items spacing-md-15">
-                  {%- for product in collection.products -%}
+                  {%- assign grid_products = collection.products -%}
+                  {%- if default_price_sort -%}
+                    {%- assign grid_products = collection.products | sort: 'price' -%}
+                  {%- endif -%}
+                  {%- for product in grid_products -%}
                     <div class="product--item col">
                       <div class="item-product">
                         {% assign variantCount = product.variants | size %}
