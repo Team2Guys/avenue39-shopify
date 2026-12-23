@@ -2226,7 +2226,7 @@
             "type": "image",
             "settings": {
               "image": "shopify://shop_images/closing-down-sale-hero-desktop.webp",
-              "image_mobile": "shopify://shop_images/Untitled_Design_4.webp",
+              "image_mobile": "shopify://shop_images/closing-down-sale-hero-mobile.webp",
               "caption_1": "",
               "color_cap1": "#000000",
               "fz_cap1": "",
