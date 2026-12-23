@@ -797,13 +797,18 @@
               {% if section.settings.show_categories %}
                 <p itemprop="cat" class="product-single__cat">
                   <span class="label control-label">{{ 'products.product.lable_category' | t }}:</span>
-                  {% for collection in product.collections %}
-                    {% if forloop.last == true %}
-                      <a href="{{ collection.url }}" title="{{ collection.title }}">{{ collection.title }}</a>
-                    {% else %}
-                      <a href="{{ collection.url }}" title="{{ collection.title }}">{{ collection.title }}</a>,
-                    {% endif %}
-                  {% endfor %}
+                  {%- comment -%}
+                    Old sale collections and internal ones are not shown as category labels (closing-down sale
+                    change sheet): White Friday Sale, New products, Mega Sale and Home page.
+                  {%- endcomment -%}
+                  {%- assign hidden_category_handles = 'white-friday-sale,new-collection,mega-sale,frontpage' | split: ',' -%}
+                  {%- assign category_shown = 0 -%}
+                  {% for collection in product.collections -%}
+                    {%- if hidden_category_handles contains collection.handle -%}{%- continue -%}{%- endif -%}
+                    {%- if category_shown > 0 -%}, {% endif -%}
+                    <a href="{{ collection.url }}" title="{{ collection.title }}">{{ collection.title }}</a>
+                    {%- assign category_shown = category_shown | plus: 1 -%}
+                  {%- endfor %}
                 </p>
               {% endif %}
               {%- if product.metafields.custom.include_bundle != blank -%}
