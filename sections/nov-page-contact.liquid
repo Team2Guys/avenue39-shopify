@@ -9,47 +9,45 @@
     {% endif %}
     <div class="boxInformationImage">
       <div class="row">
-        <a href="https://wa.me/+971 50 597 4495">
-          <div class="col-md-4 d-flex mb-sm-30">
-            {% if section.settings.contact_hotline != blank %}
-              <div class="icon-contact">
+        <div class="col-md-4 d-flex mb-sm-30">
+          {% if section.settings.contact_hotline != blank %}
+            <div class="icon-contact">
+              <img
+                class="lazyload"
+                data-src="{{ section.settings.contact_hotline | img_url: '100x' }}"
+                alt="hotline_contact"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+          <div class="content">
+            <div class="tt_i_contact">{{ 'sections.page-contact.hotline' | t }}</div>
+            <div class="d-flex align-items-center gap-2">
+              <a href="https://wa.me/971505974495" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-2">
                 <img
-                  class="lazyload"
-                  data-src="{{ section.settings.contact_hotline | img_url: '100x' }}"
-                  alt="hotline_contact"
+                  src="https://avenue39.com/cdn/shop/files/icons8-whatsapp-24_100x.png?v=1716789062"
+                  alt=""
                   loading="lazy"
                 >
-              </div>
-            {% endif %}
-            <div class="content">
-              <div class="tt_i_contact">{{ 'sections.page-contact.hotline' | t }}</div>
-              <div class="d-flex align-items-center gap-2">
-                <a href="#" class="d-flex align-items-center gap-2">
-                  <img
-                    src="https://avenue39.com/cdn/shop/files/icons8-whatsapp-24_100x.png?v=1716789062"
-                    alt=""
-                    loading="lazy"
-                  >
-                  &nbsp;&nbsp;
-                  <div class="sub_i_contact sub_bold">{{ section.settings.hotline }}</div>
-                </a>
-              </div>
-              <div></div>
+                &nbsp;&nbsp;
+                <div class="sub_i_contact sub_bold">{{ section.settings.hotline }}</div>
+              </a>
+            </div>
+            <div></div>
 
-              <div class="d-flex align-items-center gap-2 mt-3">
-                <a href="tel:+971505974495" class="d-flex align-items-center gap-2 ">
-                  <img
-                    src="https://avenue39.com/cdn/shop/files/icons8-phone-24_100x.png?v=1716554996"
-                    alt=""
-                    loading="lazy"
-                  >
-                  &nbsp;&nbsp;
-                  <div class="sub_i_contact sub_bold">{{ section.settings.hotline }}</div>
-                </a>
-              </div>
+            <div class="d-flex align-items-center gap-2 mt-3">
+              <a href="tel:+971505974495" class="d-flex align-items-center gap-2 ">
+                <img
+                  src="https://avenue39.com/cdn/shop/files/icons8-phone-24_100x.png?v=1716554996"
+                  alt=""
+                  loading="lazy"
+                >
+                &nbsp;&nbsp;
+                <div class="sub_i_contact sub_bold">{{ section.settings.hotline }}</div>
+              </a>
             </div>
           </div>
-        </a>
+        </div>
         <div class="col-md-4 d-block mb-sm-30 align-items-lg-center">
           {% if section.settings.contact_address != blank %}
             <div class="icon-contact">
