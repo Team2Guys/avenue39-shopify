@@ -2225,7 +2225,7 @@
           "image_cFf9ni": {
             "type": "image",
             "settings": {
-              "image": "shopify://shop_images/more_clarity_a39_banner.webp",
+              "image": "shopify://shop_images/closing-down-sale-hero-desktop.webp",
               "image_mobile": "shopify://shop_images/Untitled_Design_4.webp",
               "caption_1": "",
               "color_cap1": "#000000",
@@ -2265,7 +2265,7 @@
               "top_position_desktop": "20",
               "top_position_t": "50",
               "top_position_m": "50",
-              "slider_link": ""
+              "slider_link": "shopify://collections/closing-down-sale"
             }
           },
           "image_wqq494": {
