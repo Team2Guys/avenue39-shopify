@@ -23,6 +23,10 @@
     pointer-events: none;
   }
   .product-single__clearance { font-weight: 600; color: #A9010C; font-size: 14px; line-height: 1.5; margin: -5px 0 18px; }
+  /* "Display item" tag right under the product name */
+  .product-single__display-tag { margin: -4px 0 12px; line-height: 1; }
+  .product-single__display-tag span { display: inline-block; background: #111111; color: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; }
+  .product-single__display-tag + .product-single__clearance { margin-top: 0; }
   .product-single__condition .product__condition { font-size: 12px; font-weight: 500; line-height: 1.5; color: #222; }
   .product-single__condition .product__condition strong { font-weight: 700; text-transform: uppercase; }
   .product-single__include .product__include { font-size: 12px; font-weight: 500; line-height: 20px; color: #222; }
@@ -717,6 +721,12 @@
     <div class="block_information position-static col-md-6 col-xs-12 mt-xs-30 pro_sticky">
       <div class="info_content">
         <h1 itemprop="name" class="product-single__title">{{ product.title }}</h1>
+        {%- comment -%}
+          Every product is sold as a display item during the closing-down sale, so it is marked right
+          beside the name (change sheet). The Condition row further down keeps the note about marks
+          and scratches.
+        {%- endcomment -%}
+        <p class="product-single__display-tag"><span>Display item</span></p>
         <p class="product-single__clearance">Reduced to clear!! Prices are final!</p>
         <div class="product-single__meta">
           <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
