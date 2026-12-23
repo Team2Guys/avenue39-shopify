@@ -208,10 +208,11 @@
   <style>
 
     /* Red menu items: Ramadan Sale, Clearance, Bundle Sale (furniture-bundles) and the seasonal sale
-       (winter-sale / summer-sale: one collection whose URL is renamed with the season) */
+       (closing-down-sale / winter-sale / summer-sale: one collection whose URL is renamed with the sale) */
 .site-nav__link[href*="ramadan-sale"],
 .site-nav__link[href*="clearance"],
 .site-nav__link[href*="furniture-bundles"],
+.site-nav__link[href*="closing-down-sale"],
 .site-nav__link[href*="winter-sale"],
 .site-nav__link[href*="summer-sale"],
 .site-nav__link:contains("11.11 Day Sale") {
@@ -223,6 +224,7 @@
 li:has(a[href*="ramadan-sale"]) .site-nav__link,
 li:has(a[href*="clearance"]) .site-nav__link,
 li:has(a[href*="furniture-bundles"]) .site-nav__link,
+li:has(a[href*="closing-down-sale"]) .site-nav__link,
 li:has(a[href*="winter-sale"]) .site-nav__link,
 li:has(a[href*="summer-sale"]) .site-nav__link {
     color: #ff0000 !important;
@@ -231,6 +233,7 @@ li:has(a[href*="summer-sale"]) .site-nav__link {
 li:has(a[href*="ramadan-sale"]) .site-nav__link:hover,
 li:has(a[href*="clearance"]) .site-nav__link:hover,
 li:has(a[href*="furniture-bundles"]) .site-nav__link:hover,
+li:has(a[href*="closing-down-sale"]) .site-nav__link:hover,
 li:has(a[href*="winter-sale"]) .site-nav__link:hover,
 li:has(a[href*="summer-sale"]) .site-nav__link:hover {
     color: #afa183 !important;
@@ -242,6 +245,7 @@ li:has(a[href*="summer-sale"]) .site-nav__link:hover {
 #canvas-main-menu .site-nav__link[href*="ramadan-sale"],
 #canvas-main-menu .site-nav__link[href*="clearance"],
 #canvas-main-menu .site-nav__link[href*="furniture-bundles"],
+#canvas-main-menu .site-nav__link[href*="closing-down-sale"],
 #canvas-main-menu .site-nav__link[href*="winter-sale"],
 #canvas-main-menu .site-nav__link[href*="summer-sale"] {
     color: #ff0000 !important;

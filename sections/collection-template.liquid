@@ -78,10 +78,10 @@
   <section class="collection-banner" style="width: 100%;">
     {%- comment -%}
       The seasonal sale collection is renamed with the season (Summer Sale <-> Winter Sale) and its URL
-      handle changes with it, so both handles get the sale banner / slider below.
+      handle changes with it (now also closing-down-sale), so every handle gets the sale banner / slider below.
     {%- endcomment -%}
     {%- assign season_sale = false -%}
-    {%- if collection.handle == 'summer-sale' or collection.handle == 'winter-sale' -%}
+    {%- if collection.handle == 'summer-sale' or collection.handle == 'winter-sale' or collection.handle == 'closing-down-sale' -%}
       {%- assign season_sale = true -%}
     {%- endif -%}
     {%- if season_sale and collection.metafields.custom.collection_banner_image != blank -%}
