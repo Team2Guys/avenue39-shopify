@@ -12,7 +12,7 @@
     "main": {
       "type": "collection-template",
       "settings": {
-        "banner_link": "shopify://collections/white-friday-sale",
+        "banner_link": "shopify://collections/closing-down-sale",
         "products_per_page": 12,
         "show_variant_color": false,
         "sort_enable": true,

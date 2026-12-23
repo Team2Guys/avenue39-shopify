@@ -8,7 +8,6 @@
       <div class="search__des text-center">
         <i class="zmdi zmdi-search"></i>
         <h2>{{ 'general.search.title' | t }}</h2>
-        <div>{{ 'general.search.description' | t }}</div>
       </div>
       <div class="search-container-inner">
         {% assign clean_terms = search.terms | remove: 'title:' | remove: '*' | replace: ' AND ', ' ' %}

@@ -85,7 +85,6 @@
       },
       "title": "Search your product",
       "placeholder": "What are you looking for ?",
-      "description": "Find your product with fast search. Enter some keyword such as dress, shirts, shoes etc. Or can search by product sku.",
       "submit": "Search",
       "close": "Close search"
     },
