@@ -846,7 +846,7 @@
             "type": "block_html",
             "settings": {
               "block_title": "Furniture",
-              "html_content": "<style>\na {\n  color: White;\n}\n</style>\n<a href=\"https://avenue39.com/collections/living-room-furniture\">Living Room</a><br>\n<a href=\"https://avenue39.com/collections/bedroom-furniture\">Bedroom</a><br>\n<a href=\"https://avenue39.com/collections/accent-chairs\"> Accent Chairs</a><br>\n<a href=\"https://avenue39.com/collections/coffee-table\">Coffee Tables</a><br>\n<a href=\"https://avenue39.com/collections/tv-stand\">TV Cabinets</a><br>\n\n<a href=\"https://avenue39.com/collections/office-tables\">Office Table</a><br>\n<a href=\"https://avenue39.com/collections/new-arrivals\">New Arrivals</a>",
+              "html_content": "<style>\na {\n  color: White;\n}\n</style>\n<a href=\"https://avenue39.com/collections/living-room-furniture\">Living Room</a><br>\n<a href=\"https://avenue39.com/collections/bedroom-furniture\">Bedroom</a><br>\n<a href=\"https://avenue39.com/collections/accent-chairs\"> Accent Chairs</a><br>\n<a href=\"https://avenue39.com/collections/coffee-table\">Coffee Tables</a><br>\n<a href=\"https://avenue39.com/collections/tv-stand\">TV Cabinets</a><br>\n\n<a href=\"https://avenue39.com/collections/office-tables\">Office Table</a><br>\n<a href=\"https://avenue39.com/collections/new-arrivals\">LAST CHANCE TO BUY</a>",
               "social": false,
               "block_class": "",
               "grid_xl": "col-xl-2",
@@ -1597,7 +1597,7 @@
           "card_irKWQE": {
             "type": "card",
             "settings": {
-              "title": "Premium Fine Home Furnishing",
+              "title": "EVERYTHING MUST GO!",
               "des": "Being an Avenue39 customer means enjoying the most stylish and durable styles from the finest sources.",
               "cta_label": "Visit Our Showroom",
               "link": "shopify://collections/dining-chair"
@@ -1793,7 +1793,7 @@
       "1605950533c9fe0a0c": {
         "type": "nov-products-slider",
         "settings": {
-          "title": "Avenue39’s Most-Loved Pieces!",
+          "title": "BIGGEST PRICE DROPS",
           "t_color": "#222222",
           "subheading": "Join the crowd and bring home our top-rated, most adored furniture",
           "st_color": "#909090",
@@ -1901,11 +1901,11 @@
               "alignment": "center",
               "cta_label": "Handpicked",
               "c_cta_label": "#000000",
-              "cta_label_2": "Functional Workspaces",
+              "cta_label_2": "OFFICE FURNITURE CLEARANCE",
               "c_ctext2": "#000000",
               "des": "",
               "c_des": "#000000",
-              "btn_label": "View Collection",
+              "btn_label": "SHOP THE SALE",
               "link": "shopify://collections/office-tables",
               "bd_r": false,
               "class": ""
@@ -1918,11 +1918,11 @@
               "alignment": "center",
               "cta_label": "Hand-Tested",
               "c_cta_label": "#222222",
-              "cta_label_2": "Edgy Accent Chairs",
+              "cta_label_2": "CHAIRS AT CLEARANCE PRICES",
               "c_ctext2": "#000000",
               "des": "",
               "c_des": "",
-              "btn_label": "View Collection",
+              "btn_label": "SHOP THE SALE",
               "link": "shopify://collections/accent-chairs",
               "bd_r": false,
               "class": ""
@@ -1935,11 +1935,11 @@
               "alignment": "center",
               "cta_label": "Home-Approved",
               "c_cta_label": "#000000",
-              "cta_label_2": "Upgrade Your Dining Room",
+              "cta_label_2": "DINING FURNITURE CLEARANCE",
               "c_ctext2": "#000000",
               "des": "",
               "c_des": "",
-              "btn_label": "View Collection",
+              "btn_label": "SHOP THE SALE",
               "link": "shopify://collections/dining-table",
               "bd_r": false,
               "class": ""
@@ -2111,7 +2111,7 @@
           "featured_collection_zwDXVD"
         ],
         "settings": {
-          "title": "Dream Home Essentials",
+          "title": "SHOP FINAL CLEARANCE",
           "subheading": "",
           "title_alignment": "text-center",
           "title_style": "title_1",
@@ -2208,7 +2208,7 @@
       "announcement_bar": {
         "type": "announcement_bar",
         "settings": {
-          "announcement_text_4": "CLOSING DOWN SALE • UP TO 70% OFF • EVERYTHING MUST GO • WHILE STOCKS LAST",
+          "announcement_text_4": "CLOSING DOWN SALE • 40–80% OFF • EVERYTHING MUST GO • WHILE STOCKS LAST",
           "announcement_text_4_color": "#ffffff",
           "marquee_duration": 40,
           "show_info_boxes": false,

@@ -14369,3 +14369,15 @@ effects the :hover style. This forces the style to be applied.
 }
 /* small sidebar thumbnails */
 .productlist__sidebar .item-product .thumbnail-container .badge-soldout { padding: 3px 2px; font-size: 8px; letter-spacing: 0.04em; }
+
+/* Home banners (gallery image): a long title may wrap to two lines, so the caption is no longer
+   clipped to a fixed height. Only the description and the button stay hidden until hover. */
+.section-gallery-image .gallery-image__caption .b_content { max-height: none !important; }
+.section-gallery-image .gallery-image__caption .gallery-image_des,
+.section-gallery-image .gallery-image__caption .gallery-image-btn {
+  display: block; max-height: 0; margin-top: 0 !important; opacity: 0; overflow: hidden;
+  -webkit-transition: max-height 0.5s ease, margin-top 0.5s ease, opacity 0.5s ease;
+  transition: max-height 0.5s ease, margin-top 0.5s ease, opacity 0.5s ease;
+}
+.section-gallery-image .gallery-image__item:hover .gallery-image__caption .gallery-image_des { max-height: 200px; margin-top: 10px !important; opacity: 1; }
+.section-gallery-image .gallery-image__item:hover .gallery-image__caption .gallery-image-btn { max-height: 40px; margin-top: 30px !important; opacity: 1; }
