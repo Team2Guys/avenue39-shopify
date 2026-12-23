@@ -14425,3 +14425,31 @@ effects the :hover style. This forces the style to be applied.
 .template-collection .collection__product-content[data-grid="list"] .product--item .item-product .btnAddToCart:hover { background: #F2D200; color: #111111; }
 .item-product .formAddToCart .btnAddToCart.btnOutOfStock,
 .item-product .formAddToCart .btnAddToCart.btnOutOfStock span { color: #ffffff; }
+
+/* Phones and tablets have no hover, so Add to Cart is always shown on product cards there. It sits in
+   the card's own flow under the price instead of floating over it, and the hover box and the price
+   fade that made room for the floating button are switched off. */
+@media (max-width: 991px) {
+  .grid--view-items .item-product .btnAddToCart,
+  .grid--view-items .item-product:hover .btnAddToCart {
+    position: static; visibility: visible; opacity: 1; margin-top: 10px;
+    -webkit-transform: none; -ms-transform: none; transform: none;
+  }
+  .grid--view-items .item-product:hover:before { visibility: hidden; }
+  .grid--view-items .item-product:hover .product__price { opacity: 1; }
+  /* List view already shows its button beside the wishlist and quick view icons. */
+  .collection__product-content[data-grid="list"] .grid--view-items .item-product .btnAddToCart { margin-top: 0; }
+
+  /* Category and search grids: cards in one row get the same height, so their buttons line up along
+     the bottom. The gap the floating button used to need under each card is no longer needed. */
+  .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item,
+  .template-search .grid--view-items > [class*="col-"] { display: flex; }
+  .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item > .item-product,
+  .template-search .grid--view-items > [class*="col-"] > .item-product { display: flex; flex-direction: column; width: 100%; }
+  .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item > .item-product > .product__info,
+  .template-search .grid--view-items > [class*="col-"] > .item-product > .product__info,
+  .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item > .item-product > .product__info > .block_product_info,
+  .template-search .grid--view-items > [class*="col-"] > .item-product > .product__info > .block_product_info { display: flex; flex-direction: column; flex: 1 1 auto; }
+  .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item .group_buttons_bottom { margin-top: auto; }
+  .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item > .item-product { margin-bottom: 0; }
+}
