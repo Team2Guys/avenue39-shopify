@@ -441,8 +441,23 @@
                     t(document).find(".quickviewClose").trigger("click");
                 });
               },
-              error: function (t, a) {
+              error: function (x) {
+                // The store refused the add, for example the item sold out after the page loaded.
+                // Clear the loading state so the page can be used again, and say why on the card.
                 e.removeClass("btn-loading");
+                t("body").removeClass("loading");
+                var r = (x && x.responseJSON) || null;
+                if (!r && x && x.responseText) {
+                  try { r = JSON.parse(x.responseText); } catch (err) { r = null; }
+                }
+                var m = r && (r.description || r.message);
+                var c = e.closest(".item-product");
+                c.find(".card-cart-error").remove();
+                if (m && typeof m === "string" && c.length) {
+                  var n = t('<p class="card-cart-error" role="alert"></p>').text(m);
+                  c.find(".product__price").first().after(n);
+                  setTimeout(function () { n.remove(); }, 6000);
+                }
               },
             })
             .done(function () {

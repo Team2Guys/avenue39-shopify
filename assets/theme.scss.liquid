@@ -14453,3 +14453,10 @@ effects the :hover style. This forces the style to be applied.
   .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item .group_buttons_bottom { margin-top: auto; }
   .collection__product-content:not([data-grid="list"]) .grid--view-items > .product--item > .item-product { margin-bottom: 0; }
 }
+
+/* Note under the price when the store refuses an Add to Cart from a card, for example because the
+   item sold out after the page loaded. The bottom gap keeps it clear of the floating desktop button. */
+.item-product .card-cart-error { margin: 6px 0 20px; font-size: 12px; line-height: 1.35; font-weight: 500; color: #E00000; }
+@media (max-width: 991px) {
+  .item-product .card-cart-error { margin-bottom: 0; }
+}
