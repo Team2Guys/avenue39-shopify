@@ -14381,6 +14381,15 @@ effects the :hover style. This forces the style to be applied.
 }
 .section-gallery-image .gallery-image__item:hover .gallery-image__caption .gallery-image_des { max-height: 200px; margin-top: 10px !important; opacity: 1; }
 .section-gallery-image .gallery-image__item:hover .gallery-image__caption .gallery-image-btn { max-height: 40px; margin-top: 30px !important; opacity: 1; }
+/* Phones and tablets have no hover, so the banner button is always shown there, as a solid button
+   that stays readable over the photo. */
+@media (max-width: 991px) {
+  .section-gallery-image .gallery-image__caption .gallery-image-btn,
+  .section-gallery-image .gallery-image__caption .gallery-image-btn:hover {
+    display: inline-block; max-height: 40px; margin-top: 12px !important; opacity: 1;
+    background: #111111; color: #ffffff; font-size: 12px; line-height: 1; letter-spacing: 0.06em; padding: 9px 14px; border-radius: 3px;
+  }
+}
 
 /* Clearance badge (the old "New" badge): the longer word does not fit the 44px cap, so the cap is lifted
    and the word stays on one line. */
