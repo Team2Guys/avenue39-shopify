@@ -14460,3 +14460,11 @@ effects the :hover style. This forces the style to be applied.
 @media (max-width: 991px) {
   .item-product .card-cart-error { margin-bottom: 0; }
 }
+
+/* The wishlist and quick view icons on a card wait 40px to the right of their place until hover. On
+   phones the right-hand card sits at the screen edge, so the waiting icons made category and search
+   pages 20px wider than the screen. On phones and tablets they now wait in place and just fade in. */
+@media (max-width: 991px) {
+  .item-product .productWishList,
+  .item-product .productQuickView { -webkit-transform: none; -ms-transform: none; transform: none; }
+}
