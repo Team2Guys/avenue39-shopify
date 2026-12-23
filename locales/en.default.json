@@ -569,6 +569,16 @@
     "butttons": {
       "quickview": "Quick view",
       "wishlist": "Add to wishlist"
+    },
+    "facets": {
+      "product_count": {
+        "one": "{{ product_count }} of {{ count }} product",
+        "other": "{{ product_count }} of {{ count }} products"
+      },
+      "product_count_simple": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
     }
   },
   "wishlist": {
