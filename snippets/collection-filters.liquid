@@ -3,6 +3,9 @@
   if default_price_sort
     assign sort_by = 'price-ascending'
   endif
+  if sale_discount_sort
+    assign sort_by = results.sort_options.first.value
+  endif
   assign total_active_values = 0
   if results.url
     assign results_url = results.url
@@ -201,7 +204,7 @@
           <div class="facet-filters sorting d-none">
             <select name="sort_by">
               {%- for option in results.sort_options -%}
-                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{%- assign sale_order_option = false -%}{%- if season_sale -%}{%- if option.value == 'most-relevant' or option.value == 'manual' -%}{%- assign sale_order_option = true -%}{%- endif -%}{%- endif -%}{%- if sale_order_option -%}Biggest discount{%- else -%}{{ option.name | escape }}{%- endif -%}</option>
               {%- endfor -%}
             </select>
           </div>

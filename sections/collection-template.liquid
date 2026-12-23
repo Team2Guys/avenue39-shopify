@@ -534,7 +534,15 @@
             </div>
             <div class="dropdown-menu dropdown-menu-right text-start">
               {%- for option in collection.sort_options -%}
-                <div value="{{ option.value | escape }}" data-sortby-item>{{ option.name | escape }}</div>
+                {%- comment -%}
+                  On the sale page the store's default option ("Most relevant", or "Featured" on older collections)
+                  is the biggest-discount order (see sale_discount_sort below), so it is named for what it does.
+                {%- endcomment -%}
+                {%- assign sale_order_option = false -%}
+                {%- if season_sale -%}
+                  {%- if option.value == 'most-relevant' or option.value == 'manual' -%}{%- assign sale_order_option = true -%}{%- endif -%}
+                {%- endif -%}
+                <div value="{{ option.value | escape }}" data-sortby-item>{%- if sale_order_option -%}Biggest discount{%- else -%}{{ option.name | escape }}{%- endif -%}</div>
               {%- endfor -%}
             </div>
           </div>
@@ -552,6 +560,23 @@
         {%- if collection.sort_by == blank and collection.products_count <= 100 -%}
           {%- assign default_price_sort = true -%}
         {%- endif -%}
+        {%- comment -%}
+          Sale collection (closing-down sale): biggest discount first and unavailable products last, unless
+          the shopper picked another sort. The default option of the sort menu ("Most relevant") is shown as
+          "Biggest discount" and gives the same order. The whole collection is put on one page (up to 250)
+          so it can be ordered here.
+        {%- endcomment -%}
+        {%- assign sale_discount_sort = false -%}
+        {%- assign grid_page_size = 100 -%}
+        {%- if season_sale -%}
+          {%- assign grid_page_size = 250 -%}
+          {%- if collection.sort_by == blank or collection.sort_by == 'most-relevant' or collection.sort_by == 'manual' -%}
+            {%- if collection.products_count <= 250 -%}
+              {%- assign sale_discount_sort = true -%}
+              {%- assign default_price_sort = false -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
         {% include 'collection-filters', results: collection %}
       </div>
       <div class="{% if viewtype == 'canvas' %}col-lg-12 col-md-12{% else %}col-xl-9 col-lg-8{% endif %}">
@@ -564,7 +589,7 @@
           {% endif %}
         >
           <div id="ProductGridContainer">
-            {%- paginate collection.products by 100 -%}
+            {%- paginate collection.products by grid_page_size -%}
               {%- if collection.products.size == 0 -%}
                 <div id="product-grid" data-id="{{ section.id }}" class="text-center pt-60">
                   <h2 class="mb-20">{{ 'collections.filters.empty' | t }}</h2>
@@ -575,6 +600,34 @@
                   {%- assign grid_products = collection.products -%}
                   {%- if default_price_sort -%}
                     {%- assign grid_products = collection.products | sort: 'price' -%}
+                  {%- endif -%}
+                  {%- if sale_discount_sort -%}
+                    {%- comment -%}
+                      Each product gets a fixed-width text key: 0 or 1 (available or not), then 20000 minus its
+                      discount in hundredths of a percent (so a bigger discount sorts first), then its place in
+                      the price-sorted list (the cheaper one first when discounts are equal). The keys are
+                      sorted as text and the products are put back in that order.
+                    {%- endcomment -%}
+                    {%- assign sale_source = collection.products | sort: 'price' -%}
+                    {%- capture sale_keys -%}
+                      {%- for sale_product in sale_source -%}
+                        {%- assign sale_discount = 0 -%}
+                        {%- if sale_product.compare_at_price > sale_product.price -%}
+                          {%- assign sale_discount = sale_product.compare_at_price | minus: sale_product.price | times: 10000 | divided_by: sale_product.compare_at_price -%}
+                        {%- endif -%}
+                        {%- assign sale_rank = 20000 | minus: sale_discount -%}
+                        {%- assign sale_position = forloop.index0 | plus: 1000 -%}
+                        {%- if sale_product.available -%}0{%- else -%}1{%- endif -%}-{{- sale_rank -}}-{{- sale_position -}}
+                        {%- unless forloop.last -%},{%- endunless -%}
+                      {%- endfor -%}
+                    {%- endcapture -%}
+                    {%- assign sale_keys = sale_keys | strip_newlines | replace: ' ', '' | split: ',' | sort -%}
+                    {%- assign grid_products = '' | split: ',' -%}
+                    {%- for sale_key in sale_keys -%}
+                      {%- assign sale_position = sale_key | split: '-' | last | minus: 1000 -%}
+                      {%- assign sale_one = sale_source | slice: sale_position, 1 -%}
+                      {%- assign grid_products = grid_products | concat: sale_one -%}
+                    {%- endfor -%}
                   {%- endif -%}
                   {%- for product in grid_products -%}
                     <div class="product--item col">
