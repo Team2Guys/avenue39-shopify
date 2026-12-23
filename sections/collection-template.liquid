@@ -677,17 +677,7 @@
                               {% if difference < date_end and settings.show_new %}{% assign is_new = true %}{% endif %}
                               {% render 'badge-new', product: product, is_new: is_new %}
                               {% if product.compare_at_price > product.price and settings.show_compare_price %}
-                                <span class="badge badge--sale-pt"
-                                  >-
-                                  {{-
-                                    product.compare_at_price
-                                    | minus: product.price
-                                    | times: 100
-                                    | divided_by: product.compare_at_price
-                                    | round: 4
-                                  -}}
-                                  %</span
-                                >
+                                {% render 'badge-discount', product: product %}
                               {% endif %}
                             </div>
                           {% endif %}

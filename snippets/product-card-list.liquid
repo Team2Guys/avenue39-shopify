@@ -26,17 +26,7 @@
           {% render 'badge-new', product: product, is_new: true %}
         {% endif %}
         {% if product.compare_at_price > product.price %}
-          <span class="badge badge--sale-pt"
-            >-
-            {{-
-              product.compare_at_price
-              | minus: product.price
-              | times: 100
-              | divided_by: product.compare_at_price
-              | round: 4
-            -}}
-            %</span
-          >
+          {% render 'badge-discount', product: product %}
         {% endif %}
       </div>
     {% endif %}

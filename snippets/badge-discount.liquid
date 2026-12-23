@@ -1,0 +1,10 @@
+{%- comment -%}
+  Discount badge on product cards, for example "70% OFF". The percentage is the product's real discount
+  rounded to the nearest whole number, the same maths as the product page, so cards and product pages
+  agree. Renders nothing when the product has no discount.
+  Usage: {% render 'badge-discount', product: product %}
+{%- endcomment -%}
+{%- if product.compare_at_price > product.price -%}
+  {%- assign badge_discount_pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+  <span class="badge badge--sale-pt">{{ badge_discount_pct }}% OFF</span>
+{%- endif -%}

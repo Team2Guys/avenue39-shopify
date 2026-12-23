@@ -14385,3 +14385,34 @@ effects the :hover style. This forces the style to be applied.
 /* Clearance badge (the old "New" badge): the longer word does not fit the 44px cap, so the cap is lifted
    and the word stays on one line. */
 .item-product .thumbnail-container .badge_sale .badge--sale-rt { max-width: none; white-space: nowrap; }
+
+/* ---- Closing-down sale: product cards ---- */
+
+/* Discount badge ("70% OFF"): bold white on red, top right, about 45% larger than before (10px to 14.5px). */
+.item-product .thumbnail-container .badge_sale .badge--sale-pt {
+  background: #E00000;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 7px 10px;
+  max-width: none;
+  white-space: nowrap;
+}
+.item-product .thumbnail-container .badge_sale .badge--sale-pt:before { border-color: transparent transparent transparent #8f0000; }
+@media (max-width: 767px) {
+  .item-product .thumbnail-container .badge_sale .badge--sale-pt { font-size: 14px; padding: 6px 8px; }
+}
+
+/* Sale price: red and about 35% larger (13px to 17.5px). Original price: small, grey, struck through. */
+.item-product .product__info .product__price .product-price__sale { color: #E00000; font-size: 17.5px; font-weight: 700; white-space: nowrap; }
+.item-product .product__info .product__price s.product-price__price { color: #767676; font-size: 12px; font-weight: 500; text-decoration: line-through; white-space: nowrap; }
+
+/* Add to Cart on cards: yellow with bold black text. The red Out Of Stock button keeps its white text. */
+.item-product .formAddToCart .btnAddToCart,
+.template-collection .collection__product-content[data-grid="list"] .product--item .item-product .btnAddToCart { background: #FFDE00; color: #111111; }
+.item-product .formAddToCart .btnAddToCart span { color: #111111; font-weight: 700; }
+.item-product .formAddToCart .btnAddToCart:hover,
+.template-collection .collection__product-content[data-grid="list"] .product--item .item-product .btnAddToCart:hover { background: #F2D200; color: #111111; }
+.item-product .formAddToCart .btnAddToCart.btnOutOfStock,
+.item-product .formAddToCart .btnAddToCart.btnOutOfStock span { color: #ffffff; }
