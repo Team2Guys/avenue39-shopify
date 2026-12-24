@@ -250,7 +250,7 @@
             "type": "block_text",
             "settings": {
               "custom_title": "Returns & Exchanges Policy",
-              "custom_content": "<p><em><strong>Nullam at mi accumsan, fermentum turpis at, hendrerit tortor</strong></em></p>\n<p><br></p>\n<p>Vivamus commodo magna rutrum ipsum convallis luctus. Maecenas sollicitudin tincidunt sem at consectetur. Sed ligula elit, sodales feugiat porttitor non, commodo in ipsum. Donec vehicula orci et pharetra laoreet. Donec feugiat, nibh ac ornare hendrerit, dui augue semper felis, a finibus dui felis quis magna. Curabitur a ligula purus. Suspendisse vestibulum lorem non tellus aliquet blandit.</p>\n<p>Proin cursus sollicitudin scelerisque. Donec ultrices elit quis magna lobortis porttitor. Quisque et consectetur mauris. Sed facilisis malesuada ante eget blandit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Pellentesque rutrum mattis ex ac sagittis. Nulla convallis euismod ipsum, a mollis sapien fringilla eget. Nam dignissim ornare nisi, in bibendum nibh auctor id.</p>\n<p>Quisque dictum justo id velit dapibus, id mollis diam tincidunt. Donec luctus tincidunt ultrices. Sed condimentum ante accumsan, sagittis lorem quis, dictum enim. Nam et facilisis odio. Ut iaculis dui non interdum accumsan. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce lacus sem, molestie non convallis nec, tristique a lacus. Proin eget lacus semper dui imperdiet accumsan. Morbi sagittis erat ac justo congue, a ornare tortor mollis. Aenean eu vulputate diam. Praesent suscipit ex non elit finibus ultricies.</p>"
+              "custom_content": "<p>This is a closing-down sale, so we do not accept returns for a change of mind. Please check the size, colour and condition before you order. If your item is faulty, arrives damaged or is not what you ordered, contact us and we will repair it, replace it or refund you. Marks on display items that we told you about before you bought are not treated as faults.</p><p><strong>Contact us</strong><br>Phone: <a href=\"tel:+971505974495\">+971 50 597 4495</a><br>WhatsApp: <a href=\"https://wa.me/971505974495\" target=\"_blank\" rel=\"noopener\">+971 50 597 4495</a><br>Email: <a href=\"mailto:cs@avenue39.com\">cs@avenue39.com</a></p>"
             }
           },
           "1600059537168": {
@@ -931,7 +931,7 @@
             "settings": {
               "img": "shopify://shop_images/p-h-3_190x_2ab5790a-a825-4a9f-9f50-def89be296be.webp",
               "block_title": "Return policy :",
-              "content": "We offer a \"try before you buy\" guarantee. Our delivery team will assemble the item at your home, wait 20 minutes for your approval, and if satisfied, you sign the delivery sheet to complete the transaction.",
+              "content": "Closing-down sale: no change-of-mind returns. Faulty, damaged or wrong items will be repaired, replaced or refunded. <a href=\"/pages/return-policy\">See our returns policy</a>.",
               "grid_xl": "col-xl-4",
               "grid": "col-lg-4",
               "grid_tablet": "col-md-4",
