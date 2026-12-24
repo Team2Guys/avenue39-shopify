@@ -722,11 +722,18 @@
       <div class="info_content">
         <h1 itemprop="name" class="product-single__title">{{ product.title }}</h1>
         {%- comment -%}
-          Every product is sold as a display item during the closing-down sale, so it is marked right
-          beside the name (change sheet). The Condition row further down keeps the note about marks
-          and scratches.
+          Display items are marked in Shopify admin with the product tag "Display Item". Only those
+          products show the tag right beside the name, and the Condition row further down with the
+          note about marks and scratches.
         {%- endcomment -%}
-        <p class="product-single__display-tag"><span>Display item</span></p>
+        {%- assign is_display_item = false -%}
+        {%- for product_tag in product.tags -%}
+          {%- assign product_tag_handle = product_tag | handleize -%}
+          {%- if product_tag_handle == 'display-item' -%}{%- assign is_display_item = true -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if is_display_item -%}
+          <p class="product-single__display-tag"><span>Display item</span></p>
+        {%- endif %}
         <p class="product-single__clearance">Reduced to clear!! Prices are final!</p>
         <div class="product-single__meta">
           <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
@@ -785,10 +792,12 @@
               </div>
             {% endunless %}
 
-            <div class="available_product product-single__condition d-flex align-items-center">
-              <div class="available_name control-label">Condition:</div>
-              <span class="product__condition"><strong>Display item</strong> (may have minor blemishes or surface scratches)</span>
-            </div>
+            {% if is_display_item %}
+              <div class="available_product product-single__condition d-flex align-items-center">
+                <div class="available_name control-label">Condition:</div>
+                <span class="product__condition"><strong>Display item</strong> (may have minor blemishes or surface scratches)</span>
+              </div>
+            {% endif %}
 
             <div class="group-single__sku has-border">
               {% if section.settings.show_vendor %}
