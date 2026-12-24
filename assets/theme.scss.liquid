@@ -14474,3 +14474,7 @@ effects the :hover style. This forces the style to be applied.
 .cart-section .cart .cart__layout_right .cart__returns-note a { color: #111111; font-weight: 600; text-decoration: underline; }
 /* Links inside the three boxes above the footer */
 .footer_policy .block-content a { color: inherit; text-decoration: underline; }
+/* Returns policy page: space above each heading and above the lists, so the sections read apart.
+   Direct children only: the other policy pages keep their text inside one wrapper and are not touched. */
+.rte.policy_links > h2 { margin: 26px 0 8px; }
+.rte.policy_links > ul { margin: 4px 0 0; }
