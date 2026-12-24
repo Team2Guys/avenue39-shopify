@@ -734,7 +734,10 @@
         {%- if is_display_item -%}
           <p class="product-single__display-tag"><span>Display item</span></p>
         {%- endif %}
-        <p class="product-single__clearance">Reduced to clear!! Prices are final!</p>
+        {%- comment -%} "Reduced to clear!!" shows only on products that have a discount. {%- endcomment -%}
+        {%- if current_variant.compare_at_price > current_variant.price %}
+          <p class="product-single__clearance">Reduced to clear!!</p>
+        {%- endif %}
         <div class="product-single__meta">
           <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
             <meta itemprop="priceCurrency" content="{{ shop.currency }}">
