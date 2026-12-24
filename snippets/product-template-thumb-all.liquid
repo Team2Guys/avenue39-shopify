@@ -106,7 +106,7 @@
         {%- endif -%}
         {%- if current_variant.compare_at_price > current_variant.price -%}
           {%- assign single_discount_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round -%}
-          <span class="product-single__badge" aria-label="{{ single_discount_pct }}% off">-{{ single_discount_pct }}%</span>
+          <span class="product-single__badge">{{ single_discount_pct }}% OFF</span>
         {%- endif -%}
         <!--
           <div class="proFeaturedImage " style="display:none">
