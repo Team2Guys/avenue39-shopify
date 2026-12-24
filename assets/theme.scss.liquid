@@ -14478,3 +14478,8 @@ effects the :hover style. This forces the style to be applied.
    Direct children only: the other policy pages keep their text inside one wrapper and are not touched. */
 .rte.policy_links > h2 { margin: 26px 0 8px; }
 .rte.policy_links > ul { margin: 4px 0 0; }
+/* Refund policy page (/policies/refund-policy): space under the title and above each heading, like the returns page.
+   The body class is set in layout/theme.liquid from the page address, so the other policies are not touched. */
+.policy-refund-policy .shopify-policy__title { margin-bottom: 16px; }
+.policy-refund-policy .shopify-policy__body .rte > h2 { margin: 26px 0 8px; }
+.policy-refund-policy .shopify-policy__body .rte > ul { margin: 4px 0 0; }

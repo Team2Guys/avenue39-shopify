@@ -242,7 +242,7 @@
 
   </head>
 
-  <body class="template-{{ template | split: '.' | first }}">
+  <body class="template-{{ template | split: '.' | first }}{% if request.path contains '/policies/' %} policy-{{ request.path | split: '/' | last | handleize }}{% endif %}">
 
 
  <!-- <div id="popup" class="popup-container">
