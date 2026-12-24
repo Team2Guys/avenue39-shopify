@@ -54,6 +54,17 @@
   .product-single__saved { flex: 1 1 220px; font-size: 13px; font-weight: 500; line-height: 1.4; color: #222; }
   .product-single__saved strong { color: #A9010C; font-weight: 700; }
   .product-single__saved-line { display: block; }
+  /* Original price: small and grey, so the sale price is the one that stands out */
+  .product-single .product-single__price s { font-size: 15px; font-weight: 500; color: #767676; text-decoration: line-through; text-decoration-color: #767676; }
+  /* Add to Cart: yellow with black text, the same as on the product cards */
+  .product-single .product-form__item--submit #detailpage-AddToCart { background: #FFDE00; border-color: #FFDE00; color: #111111; }
+  .product-single .product-form__item--submit #detailpage-AddToCart #AddToCartText { color: #111111; }
+  .product-single .product-form__item--submit #detailpage-AddToCart:before { display: none; }
+  .product-single .product-form__item--submit #detailpage-AddToCart:hover { background: #F2D200; border-color: #F2D200; color: #111111; }
+  /* Sold out: grey, so it does not read as a button to press */
+  .product-single .product-form__item--submit #detailpage-AddToCart.product-form__cart-submit--sold-out,
+  .product-single .product-form__item--submit #detailpage-AddToCart.product-form__cart-submit--sold-out:hover { background: #E4E4E4; border-color: #E4E4E4; color: #666666; }
+  .product-single .product-form__item--submit #detailpage-AddToCart.product-form__cart-submit--sold-out #AddToCartText { color: #666666; }
 </style>
 <div class="TopContent mb-95 mb-xs-60{% if variantCount > 1 and viewtype == 'type7' %} thumb_all_variant{% endif %}">
   <div class="product-single row position-static">
@@ -1049,7 +1060,7 @@
                   id="detailpage-AddToCart"
                   {% unless current_variant.available %}
                   {% endunless %}
-                  class="btnAddToCart btn product-form__cart-submit mb-15 product-form__cart-submit--small p-0"
+                  class="btnAddToCart btn product-form__cart-submit mb-15 product-form__cart-submit--small p-0{% unless current_variant.available %} product-form__cart-submit--sold-out{% endunless %}"
                 >
                   <span id="AddToCartText">
                     {% unless current_variant.available %}
