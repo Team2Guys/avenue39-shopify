@@ -832,7 +832,7 @@
             "settings": {
               "block_title": "",
               "img": "shopify://shop_images/avenue_39_logo_white_coloure.png",
-              "html_content": "Avenue39 is more than just a furniture store; it's a philosophy that blends contemporary design with timeless aesthetics. We understand the importance of creating a harmonious environment that reflects your unique personality and taste. Each piece in our collection is thoughtfully selected to offer a perfect fusion of form and function.",
+              "html_content": "After more than a decade in the UAE, it's time to say goodbye. Avenue39 is closing its doors, and we're truly grateful to every family who welcomed our furniture into their home. Our last pieces are now looking for theirs, online and in our showroom, while stocks last.",
               "social": true,
               "block_class": "",
               "grid_xl": "col-xl-2",
@@ -1598,7 +1598,7 @@
             "type": "card",
             "settings": {
               "title": "EVERYTHING MUST GO!",
-              "des": "Being an Avenue39 customer means enjoying the most stylish and durable styles from the finest sources.",
+              "des": "Avenue39 is closing. All remaining furniture must go, while stocks last.",
               "cta_label": "Visit Our Showroom",
               "link": "shopify://collections/dining-chair"
             }
@@ -1795,7 +1795,7 @@
         "settings": {
           "title": "BIGGEST PRICE DROPS",
           "t_color": "#222222",
-          "subheading": "Join the crowd and bring home our top-rated, most adored furniture",
+          "subheading": "Our biggest reductions on the pieces we have left.",
           "st_color": "#909090",
           "title_alignment": "text-center",
           "title_style": "title_3",
@@ -1899,8 +1899,8 @@
             "settings": {
               "image": "shopify://shop_images/Venice_Luxury_Minimalist_Rock_Slab_Computer_Desk_2_1920x1920_8f9b0886-e2ef-4c19-9140-ae3e2166d55a.webp",
               "alignment": "center",
-              "cta_label": "Handpicked",
-              "c_cta_label": "#000000",
+              "cta_label": "REDUCED TO CLEAR",
+              "c_cta_label": "#E00000",
               "cta_label_2": "OFFICE FURNITURE CLEARANCE",
               "c_ctext2": "#000000",
               "des": "",
@@ -1916,8 +1916,8 @@
             "settings": {
               "image": "shopify://shop_images/Munich_Leisure_Swivel_Chair_2_1920x1920_7296aec5-91eb-4a61-8b8c-62c0720e508e.webp",
               "alignment": "center",
-              "cta_label": "Hand-Tested",
-              "c_cta_label": "#222222",
+              "cta_label": "REDUCED TO CLEAR",
+              "c_cta_label": "#E00000",
               "cta_label_2": "CHAIRS AT CLEARANCE PRICES",
               "c_ctext2": "#000000",
               "des": "",
@@ -1933,8 +1933,8 @@
             "settings": {
               "image": "shopify://shop_images/Asana_Rock_Plate_-_Elegant_Dining_Chairs_2_1920x1920_7a2c556c-58a5-49ad-a281-c00c81744893.webp",
               "alignment": "center",
-              "cta_label": "Home-Approved",
-              "c_cta_label": "#000000",
+              "cta_label": "REDUCED TO CLEAR",
+              "c_cta_label": "#E00000",
               "cta_label_2": "DINING FURNITURE CLEARANCE",
               "c_ctext2": "#000000",
               "des": "",

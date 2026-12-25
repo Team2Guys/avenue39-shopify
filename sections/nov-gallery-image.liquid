@@ -64,7 +64,7 @@
                 sizes="{{ gallery_sizes }}"
                 width="{{ block.settings.image.width }}"
                 height="{{ block.settings.image.height }}"
-                alt="{% if block.settings.cta_label != blank %}{{ block.settings.cta_label | escape }}{% else %}gallery image{% endif %}"
+                alt="{% if block.settings.cta_label_2 != blank %}{{ block.settings.cta_label_2 | escape }}{% elsif block.settings.cta_label != blank %}{{ block.settings.cta_label | escape }}{% else %}gallery image{% endif %}"
                 loading="lazy"
                 decoding="async"
               >
