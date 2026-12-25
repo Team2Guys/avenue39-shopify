@@ -22,6 +22,13 @@
     #shopify-section-{{ section.id }} .nov-owl-carousel:not(.owl-loaded) .image-slider__item:not(:first-child) { display: none; }
   }
   {%- endif -%}
+  {%- if section.blocks.size < items_desktop -%}
+  /* Fewer banners than columns: the carousel does not loop on wide screens, so the banners sit in the
+     middle of the row. The shift is half the gap that follows the last banner. */
+  @media (min-width: 992px) {
+    #shopify-section-{{ section.id }} .nov-owl-carousel .owl-stage { margin-left: auto; margin-right: auto; left: {{ section.settings.spacing | plus: 0 | divided_by: 2 }}px; }
+  }
+  {%- endif -%}
 </style>
 <div
   class="section-image-slider distance{% if section.settings.class != blank %} {{ section.settings.class }}{% endif %}"
@@ -109,7 +116,7 @@
           class="nov-owl-carousel owl-carousel owl-theme"
           data-autoplay="true"
           data-autoplayTimeout="1000"
-          data-loop="true"
+          data-loop="{% if section.blocks.size > items_desktop %}true{% else %}false{% endif %}"
           data-margin="{{ section.settings.spacing }}"
           data-dots="false"
           data-nav="true"
@@ -434,26 +441,41 @@ document.addEventListener('DOMContentLoaded', function () {
   setTimeout(function () {
 
     var owl = $('.nov-owl-carousel');
-    owl.owlCarousel({
+    var itemsMobile = parseInt(owl.data('items_mobile')) || 1;
+    var itemsTablet = parseInt(owl.data('items_tablet')) || 2;
+    var itemsDesktop = parseInt(owl.data('items')) || 3;
+    var options = {
       loop: true,
       margin: parseInt(owl.data('margin')) || 0,
       items: parseInt(owl.data('items')) || 1,
       autoplay: true,
       autoplayTimeout: 1500,
-      autoplayHoverPause: true, 
+      autoplayHoverPause: true,
       nav: owl.data('nav') === true,
-      dots: owl.data('dots') === true,
-      responsive: {
-        0: {
-          items: parseInt(owl.data('items_mobile')) || 1
-        },
-        992: {
-          items: parseInt(owl.data('items_tablet')) || 2
-        },
-        1024: {
-          items: parseInt(owl.data('items')) || 3
+      dots: owl.data('dots') === true
+    };
+    owl.each(function () {
+      var $carousel = $(this);
+      // This section's own banners: with fewer banners than columns a looping carousel
+      // repeats a banner to fill the row, so it only loops when there are more banners than columns.
+      var own = $carousel.closest('#shopify-section-{{ section.id }}').length > 0;
+      var count = $carousel.children().length;
+      $carousel.owlCarousel($.extend({}, options, {
+        responsive: {
+          0: {
+            items: itemsMobile,
+            loop: own ? count > itemsMobile : true
+          },
+          992: {
+            items: itemsTablet,
+            loop: own ? count > itemsTablet : true
+          },
+          1024: {
+            items: itemsDesktop,
+            loop: own ? count > itemsDesktop : true
+          }
         }
-      }
+      }));
     });
 
   }, 100);

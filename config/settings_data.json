@@ -250,7 +250,7 @@
             "type": "block_text",
             "settings": {
               "custom_title": "Returns & Exchanges Policy",
-              "custom_content": "<p>This is a closing-down sale, so we do not accept returns for a change of mind. Please check the size, colour and condition before you order. If your item is faulty, arrives damaged or is not what you ordered, contact us and we will repair it, replace it or refund you. Marks on display items that we told you about before you bought are not treated as faults.</p><p><strong>Contact us</strong><br>Phone: <a href=\"tel:+971505974495\">+971 50 597 4495</a><br>WhatsApp: <a href=\"https://wa.me/971505974495\" target=\"_blank\" rel=\"noopener\">+971 50 597 4495</a><br>Email: <a href=\"mailto:cs@avenue39.com\">cs@avenue39.com</a></p>"
+              "custom_content": "<p>We are running a closing-down sale, and our prices reflect that. Please check your item thoroughly before you accept delivery, as we cannot accept returns afterwards for anything that could be seen or tested at that time.</p><p><strong>Before you accept your delivery</strong><br>While our team is still with you, please check:</p><ul><li>Colour and size: they match what you ordered</li><li>Hidden parts: the back, underneath, inside drawers and under cushions</li><li>Working parts: open, close and test all moving or electric parts</li></ul><p><strong>After you accept your item</strong><br>We cannot accept returns or refunds for:</p><ul><li>Colour or size</li><li>Marks, scratches, or damage that could be seen at delivery</li><li>Parts that could be tested at delivery</li><li>Change of mind</li></ul><p><strong>Contact us</strong><br>Phone or <a href=\"https://wa.me/971505974495\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>: <a href=\"tel:+971505974495\">+971 50 597 4495</a><br>Email: <a href=\"mailto:cs@avenue39.com\">cs@avenue39.com</a></p>"
             }
           },
           "1600059537168": {
@@ -888,7 +888,7 @@
             "type": "block_newsletter",
             "settings": {
               "block_title": "NEWSLETTER",
-              "newsletter_des": "Sign up to our newsletter to get the latest articles, lookbooks & fashion \nvoucher codes direct to your inbox",
+              "newsletter_des": "Get closing-down price drops and last-chance pieces by email.",
               "img": "shopify://shop_images/321.png",
               "block_class": "text-right text-xs-left mt-xs-40",
               "grid_xl": "col-xl-4",
@@ -931,7 +931,7 @@
             "settings": {
               "img": "shopify://shop_images/p-h-3_190x_2ab5790a-a825-4a9f-9f50-def89be296be.webp",
               "block_title": "Return policy :",
-              "content": "Closing-down sale: no change-of-mind returns. Faulty, damaged or wrong items will be repaired, replaced or refunded. <a href=\"/pages/return-policy\">See our returns policy</a>.",
+              "content": "Closing-down sale: please check your item thoroughly before accepting delivery. <a href=\"/pages/return-policy\">See our returns policy</a>.",
               "grid_xl": "col-xl-4",
               "grid": "col-lg-4",
               "grid_tablet": "col-md-4",
@@ -1827,6 +1827,7 @@
         "blocks": {
           "e592e9ad-4a03-47b1-a239-6d4cb4618f27-image-1": {
             "type": "image",
+            "disabled": true,
             "settings": {
               "image": "shopify://shop_images/Try_Before_You_Buy_ba26c6ce-96c9-498b-b895-1ff188173206.jpg",
               "link": "shopify://collections",
