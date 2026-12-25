@@ -84,15 +84,11 @@
     {%- if collection.handle == 'summer-sale' or collection.handle == 'winter-sale' or collection.handle == 'closing-down-sale' -%}
       {%- assign season_sale = true -%}
     {%- endif -%}
-    {%- if season_sale and collection.metafields.custom.collection_banner_image != blank -%}
-      <!-- 🌞 Summer Sale page -->
-      <img
-        src="{{ collection.metafields.custom.collection_banner_image | img_url: 'master' }}"
-        alt="{{ collection.title }}"
-        style="width: 100%; height: auto; display: block;"
-      >
-
-    {%- elsif season_sale and collection.metafields.custom.collection_slider != blank -%}
+    {%- comment -%}
+      Sale collection: its slider shows only while no banner image is set. With a banner image set it uses the same
+      banner block as every other collection below (right image size per screen, optional mobile banner and link).
+    {%- endcomment -%}
+    {%- if season_sale and collection.metafields.custom.collection_banner_image == blank and collection.metafields.custom.collection_slider != blank -%}
       <!-- 🛍️ 11.11 Day Sale page with slider -->
       {%- assign slider_images = collection.metafields.custom.collection_slider.value -%}
 
