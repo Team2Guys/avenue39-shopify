@@ -29,6 +29,8 @@
     #shopify-section-{{ section.id }} .nov-owl-carousel .owl-stage { margin-left: auto; margin-right: auto; left: {{ section.settings.spacing | plus: 0 | divided_by: 2 }}px; }
   }
   {%- endif -%}
+  /* Arrows show only when there is another banner to slide to. */
+  #shopify-section-{{ section.id }} .nov-owl-carousel .owl-nav.disabled { display: none !important; }
 </style>
 <div
   class="section-image-slider distance{% if section.settings.class != blank %} {{ section.settings.class }}{% endif %}"
@@ -459,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // This section's own banners: with fewer banners than columns a looping carousel
       // repeats a banner to fill the row, so it only loops when there are more banners than columns.
       var own = $carousel.closest('#shopify-section-{{ section.id }}').length > 0;
-      var count = $carousel.children().length;
+      var count = {{ section.blocks.size }};
       $carousel.owlCarousel($.extend({}, options, {
         responsive: {
           0: {
@@ -476,6 +478,18 @@ document.addEventListener('DOMContentLoaded', function () {
           }
         }
       }));
+      // The theme's own start-up (theme.js) may have built this carousel first, and it always loops on
+      // small screens. With no more banners than fit on screen there is nothing to slide to, so looping
+      // is switched off again for this section's carousel.
+      var built = own ? $carousel.data('owl.carousel') : null;
+      if (built && built.options && built.options.responsive) {
+        var changed = false;
+        $.each(built.options.responsive, function (point, set) {
+          var perView = parseInt(set.items) || parseInt(built.options.items) || 1;
+          if (set.loop === true && count <= perView) { set.loop = false; changed = true; }
+        });
+        if (changed) { $carousel.trigger('refresh.owl.carousel'); }
+      }
     });
 
   }, 100);
