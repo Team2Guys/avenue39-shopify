@@ -476,6 +476,20 @@
         }
       </style>
     {% endif %}
+    {%- comment -%} Closing Down Sale: the collection's description from Shopify admin, shown under the page title on every screen size. {%- endcomment -%}
+    {%- if collection.handle == 'closing-down-sale' and collection.description != blank -%}
+      <div class="collection_intro text-center">{{ collection.description }}</div>
+      <style>
+        .collection_intro { max-width: 760px; margin: 22px auto 0; font-size: 14px; line-height: 1.6; color: #333; }
+        .collection_intro p { margin: 0; }
+        .collection-canvas .collection_intro ~ .d-flex.pt-60 { padding-top: 24px !important; }
+        @media (min-width: 992px) {
+          .collection-canvas h1.collection_title { margin-bottom: 14px !important; }
+          .collection_intro { margin-top: 0; font-size: 15px; }
+          .collection-canvas h1.collection_title ~ .collection_intro ~ .d-flex.pt-60 { padding-top: 30px !important; }
+        }
+      </style>
+    {%- endif -%}
     <div class="row">
       {% if section.settings.banner != blank %}
         <div class="col-12 ">
