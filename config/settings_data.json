@@ -1827,10 +1827,9 @@
         "blocks": {
           "e592e9ad-4a03-47b1-a239-6d4cb4618f27-image-1": {
             "type": "image",
-            "disabled": true,
             "settings": {
-              "image": "shopify://shop_images/Try_Before_You_Buy_ba26c6ce-96c9-498b-b895-1ff188173206.jpg",
-              "link": "shopify://collections",
+              "image": "shopify://shop_images/Closing_Down_Sale_home_banner.jpg",
+              "link": "shopify://collections/closing-down-sale",
               "cta_label": "",
               "c_cta_label": "#000000",
               "cta_label_2": "",
