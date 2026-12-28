@@ -22,7 +22,7 @@
           "disabled": true,
           "settings": {
             "title": "Our company",
-            "text_content": "<p>Having been established in the UAE for over a decade, the time was right to have a division solely focussed on sourcing and buying the best pieces of unique, modern furniture for your home. \n\nThe owners are passionate about furnishings and every item selected is something worthy of their own homes. \n\nOur buyers spend time hand testing each and every product. We visit the factories personally to ensure staff welfare. We take important steps in speaking to the factory staff to be certain that they are treated with respect and dignity and recieving their salaries on time. Any factory that doesn't adhere to our strict stipulations are struck off from our supply chain. \n\nEvery item is quality checked before being loaded onto containers bound for our warehouse in Dubai. Our team at source are paid bonuses to find faults, making it more stringent that goods don't pass this stage easily. \n\nOnce the products   arrive in the UAE, they are once again  meticulously checked for any flaws or faults. Only then are they assigned a shelf space and available to sell.</p>",
+            "text_content": "<p>Having been established in the UAE for over a decade, the time was right to have a division solely focused on sourcing and buying the best pieces of unique, modern furniture for your home. \n\nThe owners are passionate about furnishings, and every item selected is something worthy of their own homes. \n\nOur buyers spend time hand-testing every product. We visit the factories personally to ensure staff welfare. We take important steps in speaking to the factory staff to be certain that they are treated with respect and dignity and receiving their salaries on time. Any factory that doesn't adhere to our strict stipulations is struck off our supply chain. \n\nEvery item is quality checked before being loaded onto containers bound for our warehouse in Dubai. Our team at source are paid bonuses to find faults, making it more stringent that goods don't pass this stage easily. \n\nOnce the products arrive in the UAE, they are once again meticulously checked for any flaws or faults. Only then are they assigned shelf space and available to sell.</p>",
             "class": "mt-35"
           }
         },
@@ -148,6 +148,7 @@
         "1600139797724",
         "1600139823748"
       ],
+      "custom_css": [],
       "settings": {
         "title": "",
         "subheading": ""
