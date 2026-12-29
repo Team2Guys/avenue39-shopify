@@ -837,9 +837,10 @@
                   <span class="label control-label">{{ 'products.product.lable_category' | t }}:</span>
                   {%- comment -%}
                     Old sale collections and internal ones are not shown as category labels (closing-down sale
-                    change sheet): White Friday Sale, New products, Mega Sale and Home page.
+                    change sheet): White Friday Sale, New products, Mega Sale, Home page and New Arrivals
+                    (nothing new is arriving during the closing-down sale).
                   {%- endcomment -%}
-                  {%- assign hidden_category_handles = 'white-friday-sale,new-collection,mega-sale,frontpage' | split: ',' -%}
+                  {%- assign hidden_category_handles = 'white-friday-sale,new-collection,mega-sale,frontpage,new-arrivals' | split: ',' -%}
                   {%- assign category_shown = 0 -%}
                   {% for collection in product.collections -%}
                     {%- if hidden_category_handles contains collection.handle -%}{%- continue -%}{%- endif -%}
