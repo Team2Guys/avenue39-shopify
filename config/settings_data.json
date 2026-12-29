@@ -1840,8 +1840,8 @@
           "e592e9ad-4a03-47b1-a239-6d4cb4618f27-image-2": {
             "type": "image",
             "settings": {
-              "image": "shopify://shop_images/Next_Day_Delivery_3-4_working_days.jpg",
-              "link": "shopify://collections/new-arrivals",
+              "image": "shopify://shop_images/Next_Day_Delivery_shop_the_sale.jpg",
+              "link": "shopify://collections/closing-down-sale",
               "cta_label": "",
               "c_cta_label": "#000000",
               "cta_label_2": "",
