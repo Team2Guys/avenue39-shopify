@@ -7,11 +7,21 @@
   "newsletter" and "catalogue". The catalogue email itself is not sent by the theme: a Shopify
   marketing automation sends it to people who get the "catalogue" tag.
 
+  That automation runs only for a new subscriber. Shopify gives no signal when an address that
+  is already on the list is sent again, so nobody could email those people. This is why the
+  view shown after the form is sent has a button that opens the catalogue PDF itself: everyone
+  gets the catalogue, and new subscribers get the email as well. The PDF link is put in the
+  page only after a form was sent, so it is not in the page for other visitors.
+
   After the form is sent, Shopify reloads the page with "customer_posted=true" in the address.
   Every newsletter form on the page then reports success, so the script below shows the
-  "check your inbox" view only when it was this form that was sent.
+  "your catalogue is ready" view only when it was this form that was sent.
 {%- endcomment -%}
 {%- if settings.catalogue_popup_enable -%}
+{%- assign catalogue_file_url = '' -%}
+{%- if settings.catalogue_popup_file != blank -%}
+  {%- assign catalogue_file_url = settings.catalogue_popup_file | strip | file_url -%}
+{%- endif -%}
 <div id="CataloguePopup" class="catalogue-popup" hidden>
   <div class="catalogue-popup__overlay" data-catalogue-close></div>
   <div class="catalogue-popup__box" role="dialog" aria-modal="true" aria-labelledby="CataloguePopupTitle" tabindex="-1">
@@ -59,7 +69,12 @@
         {%- if settings.catalogue_popup_done_text != blank -%}
           <p class="catalogue-popup__text">{{ settings.catalogue_popup_done_text | escape | newline_to_br }}</p>
         {%- endif -%}
-        <button type="button" class="catalogue-popup__button" data-catalogue-close>Continue shopping</button>
+        {%- if form.posted_successfully? and catalogue_file_url != blank -%}
+          <a class="catalogue-popup__button" href="{{ catalogue_file_url }}" target="_blank" rel="noopener">{{ settings.catalogue_popup_open_label | default: 'Open the catalogue' | escape }}</a>
+          <button type="button" class="catalogue-popup__link" data-catalogue-close>Continue shopping</button>
+        {%- else -%}
+          <button type="button" class="catalogue-popup__button" data-catalogue-close>Continue shopping</button>
+        {%- endif -%}
       </div>
     {%- endform -%}
   </div>
@@ -106,8 +121,16 @@
     border: 0; border-radius: 4px; background: #FFDE00; box-shadow: none; color: #111111; cursor: pointer;
     font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase;
   }
+  a.catalogue-popup__button { display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
   .catalogue-popup__button:hover,
-  .catalogue-popup__button:focus { background: #f2d200; color: #111111; }
+  .catalogue-popup__button:focus { background: #f2d200; color: #111111; text-decoration: none; }
+  .catalogue-popup__link {
+    -webkit-appearance: none; appearance: none; display: inline-block; width: auto; min-height: 0; margin: 14px 0 0; padding: 4px 6px;
+    border: 0; border-radius: 0; background: none; box-shadow: none; color: #444444; cursor: pointer;
+    font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; text-decoration: underline;
+  }
+  .catalogue-popup__link:hover,
+  .catalogue-popup__link:focus { background: none; color: #111111; }
   .catalogue-popup__button:focus-visible,
   .catalogue-popup__close:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
   .catalogue-popup__note { margin: 14px 0 0; color: #6b6b6b; font-size: 12px; line-height: 1.55; }

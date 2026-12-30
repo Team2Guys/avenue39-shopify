@@ -1219,7 +1219,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Opens when a visitor clicks \"Download our catalogue\" in the red bar, or any link that ends with #catalogue. The email address joins the newsletter list with the tags \"newsletter\" and \"catalogue\". A Shopify marketing automation then emails the catalogue."
+        "content": "Opens when a visitor clicks \"Download our catalogue\" in the red bar, or any link that ends with #catalogue. The email address joins the newsletter list with the tags \"newsletter\" and \"catalogue\". After the address is sent, the popup shows a button that opens the catalogue PDF. A Shopify marketing automation also emails the catalogue to new subscribers."
       },
       {
         "type": "checkbox",
@@ -1243,13 +1243,13 @@
         "type": "textarea",
         "id": "catalogue_popup_text",
         "label": "Text",
-        "default": "Enter your email address and we will send you the catalogue."
+        "default": "Enter your email address to get the catalogue."
       },
       {
         "type": "text",
         "id": "catalogue_popup_button",
         "label": "Button text",
-        "default": "Send me the catalogue"
+        "default": "Get the catalogue"
       },
       {
         "type": "textarea",
@@ -1265,13 +1265,26 @@
         "type": "text",
         "id": "catalogue_popup_done_title",
         "label": "Heading",
-        "default": "Check your inbox"
+        "default": "Your catalogue is ready"
       },
       {
         "type": "textarea",
         "id": "catalogue_popup_done_text",
         "label": "Text",
-        "default": "We have sent the catalogue to your email address. If you cannot see it in a few minutes, please check your spam folder."
+        "default": "Open it with the button below. If you are new to our email list, we have also emailed you a copy."
+      },
+      {
+        "type": "text",
+        "id": "catalogue_popup_open_label",
+        "label": "Open button text",
+        "default": "Open the catalogue"
+      },
+      {
+        "type": "text",
+        "id": "catalogue_popup_file",
+        "label": "Catalogue file name",
+        "info": "The PDF's file name in Content > Files. Leave empty to hide the open button.",
+        "default": "Avenue39_Closing_Down_Catalogue.pdf"
       }
     ]
   }
