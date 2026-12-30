@@ -1237,19 +1237,19 @@
         "type": "text",
         "id": "catalogue_popup_title",
         "label": "Heading",
-        "default": "Get our closing-down catalogue"
+        "default": "EVERYTHING MUST GO!"
       },
       {
         "type": "textarea",
         "id": "catalogue_popup_text",
         "label": "Text",
-        "default": "Enter your email address to get the catalogue."
+        "default": "Unmissable discounts on furniture. Limited stock. Incredible prices."
       },
       {
         "type": "text",
         "id": "catalogue_popup_button",
         "label": "Button text",
-        "default": "Get the catalogue"
+        "default": "Explore the sale catalogue →"
       },
       {
         "type": "textarea",
