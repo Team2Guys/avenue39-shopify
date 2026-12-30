@@ -1,0 +1,219 @@
+{%- comment -%}
+  Catalogue popup.
+
+  Opens when a visitor clicks anything marked data-catalogue-open (the red bar has such a link)
+  or any link that ends with "#catalogue". The visitor gives an email address. The form is
+  Shopify's own newsletter form, so the address joins the email list, with the tags
+  "newsletter" and "catalogue". The catalogue email itself is not sent by the theme: a Shopify
+  marketing automation sends it to people who get the "catalogue" tag.
+
+  After the form is sent, Shopify reloads the page with "customer_posted=true" in the address.
+  Every newsletter form on the page then reports success, so the script below shows the
+  "check your inbox" view only when it was this form that was sent.
+{%- endcomment -%}
+{%- if settings.catalogue_popup_enable -%}
+<div id="CataloguePopup" class="catalogue-popup" hidden>
+  <div class="catalogue-popup__overlay" data-catalogue-close></div>
+  <div class="catalogue-popup__box" role="dialog" aria-modal="true" aria-labelledby="CataloguePopupTitle" tabindex="-1">
+    <button type="button" class="catalogue-popup__close" data-catalogue-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    {%- if settings.catalogue_popup_eyebrow != blank -%}
+      <p class="catalogue-popup__eyebrow">{{ settings.catalogue_popup_eyebrow | escape }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', id: 'CatalogueForm', class: 'catalogue-popup__body' -%}
+      <div data-catalogue-view="form">
+        <h2 id="CataloguePopupTitle" class="catalogue-popup__title">{{ settings.catalogue_popup_title | escape }}</h2>
+        {%- if settings.catalogue_popup_text != blank -%}
+          <p class="catalogue-popup__text">{{ settings.catalogue_popup_text | escape | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="catalogue-popup__error" role="alert" data-catalogue-error hidden>{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <input type="hidden" name="contact[tags]" value="newsletter, catalogue">
+        <label class="catalogue-popup__label" for="CatalogueEmail">Email address</label>
+        <input
+          id="CatalogueEmail"
+          class="catalogue-popup__input"
+          type="email"
+          name="contact[email]"
+          value="{% if customer %}{{ customer.email }}{% endif %}"
+          placeholder="name@example.com"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+        >
+        <button type="submit" class="catalogue-popup__button">{{ settings.catalogue_popup_button | escape }}</button>
+        {%- if settings.catalogue_popup_note != blank -%}
+          <p class="catalogue-popup__note">{{ settings.catalogue_popup_note | escape | newline_to_br }}</p>
+        {%- endif -%}
+      </div>
+
+      <div data-catalogue-view="done" hidden>
+        <span class="catalogue-popup__tick" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <h2 class="catalogue-popup__title">{{ settings.catalogue_popup_done_title | escape }}</h2>
+        {%- if settings.catalogue_popup_done_text != blank -%}
+          <p class="catalogue-popup__text">{{ settings.catalogue_popup_done_text | escape | newline_to_br }}</p>
+        {%- endif -%}
+        <button type="button" class="catalogue-popup__button" data-catalogue-close>Continue shopping</button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+<style>
+  .catalogue-popup[hidden],
+  .catalogue-popup [hidden] { display: none !important; }
+  .catalogue-popup {
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2147483000;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .catalogue-popup__overlay { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(17, 17, 17, 0.62); }
+  .catalogue-popup__box {
+    position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto;
+    background: #ffffff; border-radius: 6px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    text-align: center; outline: 0;
+    -webkit-animation: catalogue-popup-in 0.22s ease-out; animation: catalogue-popup-in 0.22s ease-out;
+  }
+  .catalogue-popup__eyebrow {
+    margin: 0; padding: 11px 48px; background: #a9010c; color: #ffffff;
+    font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .catalogue-popup__close {
+    -webkit-appearance: none; appearance: none; position: absolute; top: 0; right: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #ffffff; cursor: pointer;
+  }
+  .catalogue-popup__close:hover,
+  .catalogue-popup__close:focus { background: none; color: #ffffff; opacity: 0.75; }
+  .catalogue-popup__close svg { width: 20px; height: 20px; }
+  .catalogue-popup__body { display: block; margin: 0; padding: 30px 30px 28px; }
+  .catalogue-popup__title { margin: 0 0 10px; color: #111111; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: 0; text-transform: none; }
+  .catalogue-popup__text { margin: 0 0 20px; color: #444444; font-size: 15px; line-height: 1.6; }
+  .catalogue-popup__label { display: block; margin: 0 0 6px; color: #111111; font-size: 13px; font-weight: 600; line-height: 1.4; text-align: left; }
+  .catalogue-popup__input {
+    display: block; width: 100%; height: 48px; margin: 0 0 12px; padding: 0 14px;
+    border: 1px solid #c9c9c9; border-radius: 4px; background: #ffffff; box-shadow: none;
+    color: #111111; font-size: 16px; line-height: 46px;
+  }
+  .catalogue-popup__input:focus { border-color: #111111; outline: 0; box-shadow: 0 0 0 1px #111111; }
+  .catalogue-popup__button {
+    -webkit-appearance: none; appearance: none; display: block; width: 100%; min-height: 48px; margin: 0; padding: 12px 16px;
+    border: 0; border-radius: 4px; background: #FFDE00; box-shadow: none; color: #111111; cursor: pointer;
+    font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .catalogue-popup__button:hover,
+  .catalogue-popup__button:focus { background: #f2d200; color: #111111; }
+  .catalogue-popup__button:focus-visible,
+  .catalogue-popup__close:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }
+  .catalogue-popup__note { margin: 14px 0 0; color: #6b6b6b; font-size: 12px; line-height: 1.55; }
+  .catalogue-popup__error { margin: 0 0 14px; padding: 10px 12px; border-radius: 4px; background: #fdecec; color: #a9010c; font-size: 13px; line-height: 1.5; text-align: left; }
+  .catalogue-popup__error ul { margin: 0; padding: 0; list-style: none; }
+  .catalogue-popup__tick {
+    display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin: 0 auto 16px;
+    border-radius: 50%; background: #e9f6ec; color: #1a7f37;
+  }
+  .catalogue-popup__tick svg { width: 28px; height: 28px; }
+  html.catalogue-popup-open { overflow: hidden; }
+  @-webkit-keyframes catalogue-popup-in { from { opacity: 0; -webkit-transform: translateY(12px); } to { opacity: 1; -webkit-transform: none; } }
+  @keyframes catalogue-popup-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .catalogue-popup__box { -webkit-animation: none; animation: none; } }
+  @media (max-width: 480px) {
+    .catalogue-popup__body { padding: 24px 20px 22px; }
+    .catalogue-popup__title { font-size: 21px; }
+  }
+</style>
+
+<script>
+  (function () {
+    var popup = document.getElementById('CataloguePopup');
+    if (!popup) { return; }
+    var box = popup.querySelector('.catalogue-popup__box');
+    var formView = popup.querySelector('[data-catalogue-view="form"]');
+    var doneView = popup.querySelector('[data-catalogue-view="done"]');
+    var errorBox = popup.querySelector('[data-catalogue-error]');
+    var form = document.getElementById('CatalogueForm');
+    var KEY = 'a39CatalogueAsked';
+    var lastFocus = null;
+
+    function openPopup(view) {
+      lastFocus = document.activeElement;
+      formView.hidden = view === 'done';
+      doneView.hidden = view !== 'done';
+      popup.hidden = false;
+      document.documentElement.classList.add('catalogue-popup-open');
+      // Focus goes to the box, not the email field, so a phone does not open its keyboard at once.
+      box.focus();
+    }
+
+    function closePopup() {
+      popup.hidden = true;
+      document.documentElement.classList.remove('catalogue-popup-open');
+      if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    }
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) { return; }
+      if (target.closest('[data-catalogue-open], a[href$="#catalogue"]')) {
+        event.preventDefault();
+        openPopup('form');
+      } else if (target.closest('[data-catalogue-close]')) {
+        event.preventDefault();
+        closePopup();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (popup.hidden) { return; }
+      if (event.key === 'Escape' || event.key === 'Esc') { closePopup(); return; }
+      if (event.key !== 'Tab') { return; }
+      // Keep the Tab key inside the popup while it is open.
+      var items = [].slice.call(box.querySelectorAll('button, input:not([type="hidden"]), a[href]')).filter(function (el) {
+        return el.offsetParent !== null;
+      });
+      if (!items.length) { return; }
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === box)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', function () {
+        try { sessionStorage.setItem(KEY, '1'); } catch (error) {}
+      });
+    }
+
+    // Back on the page after the form was sent.
+    var asked = false;
+    try {
+      asked = sessionStorage.getItem(KEY) === '1';
+      sessionStorage.removeItem(KEY);
+    } catch (error) {}
+    var ours = asked || window.location.hash === '#CatalogueForm';
+    var posted = /[?&]customer_posted=true/.test(window.location.search);
+
+    if (ours && posted) {
+      openPopup('done');
+      // Tidy the address, so a reload or the Back button does not show the message again.
+      if (window.history && window.history.replaceState) {
+        var search = window.location.search.replace(/([?&])customer_posted=true&?/, '$1').replace(/[?&]$/, '');
+        window.history.replaceState(null, '', window.location.pathname + search);
+      }
+    } else if (ours && errorBox) {
+      errorBox.hidden = false;
+      openPopup('form');
+    }
+  })();
+</script>
+{%- endif -%}

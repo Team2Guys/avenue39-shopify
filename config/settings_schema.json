@@ -1213,5 +1213,66 @@
         "info": "Will be scaled down to 32 x 32px"
       }
     ]
+  },
+  {
+    "name": "Catalogue popup",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Opens when a visitor clicks \"Download our catalogue\" in the red bar, or any link that ends with #catalogue. The email address joins the newsletter list with the tags \"newsletter\" and \"catalogue\". A Shopify marketing automation then emails the catalogue."
+      },
+      {
+        "type": "checkbox",
+        "id": "catalogue_popup_enable",
+        "label": "Show the catalogue link and popup",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "catalogue_popup_eyebrow",
+        "label": "Small heading",
+        "default": "Closing down sale"
+      },
+      {
+        "type": "text",
+        "id": "catalogue_popup_title",
+        "label": "Heading",
+        "default": "Get our closing-down catalogue"
+      },
+      {
+        "type": "textarea",
+        "id": "catalogue_popup_text",
+        "label": "Text",
+        "default": "Enter your email address and we will send you the catalogue."
+      },
+      {
+        "type": "text",
+        "id": "catalogue_popup_button",
+        "label": "Button text",
+        "default": "Send me the catalogue"
+      },
+      {
+        "type": "textarea",
+        "id": "catalogue_popup_note",
+        "label": "Small print",
+        "default": "You will also receive our closing-down sale emails. You can unsubscribe at any time."
+      },
+      {
+        "type": "header",
+        "content": "After the email address is sent"
+      },
+      {
+        "type": "text",
+        "id": "catalogue_popup_done_title",
+        "label": "Heading",
+        "default": "Check your inbox"
+      },
+      {
+        "type": "textarea",
+        "id": "catalogue_popup_done_text",
+        "label": "Text",
+        "default": "We have sent the catalogue to your email address. If you cannot see it in a few minutes, please check your spam folder."
+      }
+    ]
   }
 ]

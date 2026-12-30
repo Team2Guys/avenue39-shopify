@@ -6,6 +6,7 @@
     { "type": "text", "id": "announcement_text_4", "label": "Scrolling text", "default": "CLOSING DOWN SALE • 40–80% OFF • EVERYTHING MUST GO • WHILE STOCKS LAST", "info": "Scrolls continuously across the bar. Leave empty to hide." },
     { "type": "color", "id": "announcement_text_4_color", "label": "Scrolling text color", "default": "#ffffff" },
     { "type": "range", "id": "marquee_duration", "label": "Scroll speed (seconds per loop)", "min": 10, "max": 90, "step": 5, "unit": "s", "default": 40, "info": "Lower is faster." },
+    { "type": "text", "id": "catalogue_label", "label": "Catalogue link text", "default": "Download our catalogue", "info": "Shown after the scrolling text. A click opens the catalogue popup (Theme settings > Catalogue popup). Leave empty to hide." },
     { "type": "header", "content": "Info boxes" },
     { "type": "checkbox", "id": "show_info_boxes", "label": "Show the three info boxes", "default": false },
     { "type": "text", "id": "announcement_text_1", "label": "Announcement Text 1", "default": "Next Day Delivery in Dubai" },
@@ -18,6 +19,21 @@
   "presets": [{ "name": "Announcement Bar" }]
 }
 {% endschema %}
+{%- comment -%}
+  The catalogue link is shown only while the catalogue popup is switched on in the theme settings.
+  The link makes each repeat of the text longer, so the loop time grows by the same share and the
+  text keeps the speed it had without the link.
+{%- endcomment -%}
+{%- assign catalogue_label = '' -%}
+{%- if settings.catalogue_popup_enable -%}
+  {%- assign catalogue_label = section.settings.catalogue_label -%}
+{%- endif -%}
+{%- assign marquee_duration = section.settings.marquee_duration | default: 30 -%}
+{%- if catalogue_label != blank -%}
+  {%- assign text_units = section.settings.announcement_text_4.size | plus: 8 -%}
+  {%- assign all_units = catalogue_label.size | plus: 14 | plus: text_units -%}
+  {%- assign marquee_duration = marquee_duration | times: all_units | divided_by: text_units -%}
+{%- endif -%}
 <style>
 .announcement-bar {
   background: {{ section.settings.background_color }};
@@ -67,7 +83,7 @@
 .announce-marquee__track {
   display: inline-flex;
   width: max-content;
-  animation: announce-marquee {{ section.settings.marquee_duration | default: 30 }}s linear infinite;
+  animation: announce-marquee {{ marquee_duration }}s linear infinite;
   will-change: transform;
 }
 .announce-marquee__group {
@@ -79,8 +95,47 @@
   /* thin divider between repeats */
   border-left: 1px solid {{ section.settings.announcement_text_4_color | color_modify: 'alpha', 0.55 }};
 }
-.announce-marquee:hover .announce-marquee__track {
+.announce-marquee:hover .announce-marquee__track,
+.announce-marquee:focus-within .announce-marquee__track {
   animation-play-state: paused;
+}
+/* "Download our catalogue": a plain button that reads as a link inside the scrolling text */
+.announce-marquee__link {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  /* top-aligned, so the button does not make the line (and the bar) taller */
+  vertical-align: top;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.announce-marquee__link:hover,
+.announce-marquee__link:focus {
+  background: none;
+  color: #FFDE00;
+}
+.announce-marquee__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.announce-marquee__link svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
 }
 @keyframes announce-marquee {
   from { transform: translate3d(0, 0, 0); }
@@ -104,6 +159,15 @@
           <div class="announce-marquee__group"{% if group > 1 %} aria-hidden="true"{% endif %}>
             {% for copy in (1..4) %}
               <span class="announce-marquee__item"{% if group == 1 and copy > 1 %} aria-hidden="true"{% endif %}>{{ section.settings.announcement_text_4 }}</span>
+              {%- if catalogue_label != blank -%}
+                {%- comment -%} Only the first copy can be reached with the keyboard; the repeats are for the eye. {%- endcomment -%}
+                <span class="announce-marquee__item"{% if group == 1 and copy > 1 %} aria-hidden="true"{% endif %}>
+                  <button type="button" class="announce-marquee__link" data-catalogue-open{% unless group == 1 and copy == 1 %} tabindex="-1"{% endunless %}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+                    <span>{{ catalogue_label | escape }}</span>
+                  </button>
+                </span>
+              {%- endif -%}
             {% endfor %}
           </div>
         {% endfor %}
