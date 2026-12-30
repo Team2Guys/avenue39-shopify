@@ -49,7 +49,7 @@
       "previous": "Prev",
       "next": "Next",
       "current_page": "Page {{ current }} of {{ total }}",
-      "viewing": "Showing {{ start }} - {{ end }} of {{ total }} item(s)",
+      "viewing": "Showing {{ start }} - {{ end }} of {{ total }} items",
       "showing_total": "There are {{ total }} products"
     },
     "password_page": {
@@ -67,7 +67,7 @@
     "social": {
       "social_label": "Social Network",
       "share_on_facebook": "Facebook",
-      "share_on_twitter": "Tweeter",
+      "share_on_twitter": "Twitter",
       "share_on_pinterest": "Pinterest",
       "share_on_pinterest_pt": "Pin it",
       "social_follow": "Follow:",
@@ -84,7 +84,7 @@
         "other": "{{ count }} results for \"{{ terms }}\""
       },
       "title": "Search your product",
-      "placeholder": "What are you looking for ?",
+      "placeholder": "What are you looking for?",
       "submit": "Search",
       "close": "Close search"
     },

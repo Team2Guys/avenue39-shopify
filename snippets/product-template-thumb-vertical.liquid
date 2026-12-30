@@ -859,10 +859,6 @@
         {% endif %}
 
         <div>
-          <p class="d-none">
-            Divided Price (Raw Price / 4): AED {{ rounded_divided_price | divided_by: 100.0 | ceil }}
-          </p>
-
           <div id="interest-free-payments" class="mt-2 d-none"></div>
           <div class="flex-container">
             <!-- Tabby Box -->
@@ -1079,7 +1075,7 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">X</button>
             </div>
             <div class="modal-body">
-              <img class="mb-3" src="{{ 'tabby-transparent.png' | asset_url }}" alt="Your Image Description">
+              <img class="mb-3" src="{{ 'tabby-transparent.png' | asset_url }}" alt="Tabby">
 
               <h4>Shop now,</h4>
               <h5>pay over time.</h5>
@@ -1095,9 +1091,9 @@
               </ol>
             </div>
             <div class="payment_card">
-              <img class="mb-3" src="{{ 'googlepay-logo.png' | asset_url }}" alt="Your Image Description">
-              <img class="mb-3" src="{{ 'Mastercard-Logo.png' | asset_url }}" alt="Your Image Description">
-              <img class="mb-3" src="{{ 'visacard-logo.png' | asset_url }}" alt="Your Image Description">
+              <img class="mb-3" src="{{ 'googlepay-logo.png' | asset_url }}" alt="Google Pay">
+              <img class="mb-3" src="{{ 'Mastercard-Logo.png' | asset_url }}" alt="Mastercard">
+              <img class="mb-3" src="{{ 'visacard-logo.png' | asset_url }}" alt="Visa">
             </div>
           </div>
         </div>
@@ -1119,7 +1115,7 @@
             </div>
             <div class="modal-body">
               <div class="text-center mb-4">
-                <img class="mb-3" src="{{ 'tamara-transparent.png' | asset_url }}" alt="Your Image Description">
+                <img class="mb-3" src="{{ 'tamara-transparent.png' | asset_url }}" alt="Tamara">
               </div>
               <h2 class="text-center font-bold text-2xl mt-4">Pay easier with Tamara</h2>
               <div class="py-3 px-3 bg-gradient-to-r from-orange-300 via-blue-300 to-pink-300 rounded-lg tamara_gradient_top">

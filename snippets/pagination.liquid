@@ -1,14 +1,12 @@
 <div class="pagination__viewing">
-  {% if paginate.current_page == 1 %}
-    {%- assign start = 1 -%}
-  {% else %}
-    {%- assign start = paginate.current_page | times: limit | minus: limit -%}
-  {% endif %}
-  {% if paginate.current_page == paginate.pages %}
-    {%- assign end = paginate.items -%}
-  {% else %}
-    {%- assign end = paginate.current_page | times: limit -%}
-  {% endif %}
+  {%- comment -%}
+    The range comes from paginate.page_size. This snippet is rendered with {% render %}, so a
+    `limit` variable set in the calling template is not available here: the count read "1 - 0".
+  {%- endcomment -%}
+  {%- assign start = paginate.current_page | minus: 1 | times: paginate.page_size | plus: 1 -%}
+  {%- assign end = paginate.current_page | times: paginate.page_size -%}
+  {%- if end > paginate.items -%}{%- assign end = paginate.items -%}{%- endif -%}
+  {%- if paginate.items == 0 -%}{%- assign start = 0 -%}{%- endif -%}
   {{ 'general.pagination.viewing' | t: start: start, end: end, total: paginate.items }}
 </div>
 
