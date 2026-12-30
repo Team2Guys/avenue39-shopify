@@ -71,6 +71,23 @@
             {% else %}
               {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
             {% endif %}
+            {%- comment -%}
+              Optional badge picture (for example "UP TO 68% OFF") shown on top of the banner photo.
+              It sits inside the link, so a click on it opens the same page as the banner.
+            {%- endcomment -%}
+            {% if block.settings.badge != blank %}
+              <img
+                class="gallery-image__badge"
+                src="{{ block.settings.badge | image_url: width: 800 }}"
+                srcset="{{ block.settings.badge | image_url: width: 400 }} 400w, {{ block.settings.badge | image_url: width: 800 }} 800w, {{ block.settings.badge | image_url: width: 1200 }} 1200w"
+                sizes="(max-width: 767px) 84vw, 28vw"
+                width="{{ block.settings.badge.width }}"
+                height="{{ block.settings.badge.height }}"
+                alt="{% if block.settings.badge_alt != blank %}{{ block.settings.badge_alt | escape }}{% else %}{{ block.settings.badge.alt | escape }}{% endif %}"
+                loading="lazy"
+                decoding="async"
+              >
+            {% endif %}
             {% if block.settings.link != blank %}
             </a>
             {% endif %}
@@ -255,6 +272,18 @@
             "type": "image_picker",
             "id": "image",
             "label": "Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "badge",
+            "label": "Badge picture",
+            "info": "Optional. Shown on top of the image, near the top. Use a picture with a transparent background."
+          },
+          {
+            "type": "text",
+            "id": "badge_alt",
+            "label": "Badge text",
+            "info": "The words on the badge, for example: Up to 68% off. Read out by screen readers and by search engines."
           },
           {
             "type": "select",

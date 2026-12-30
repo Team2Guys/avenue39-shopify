@@ -1898,6 +1898,8 @@
             "type": "image",
             "settings": {
               "image": "shopify://shop_images/Venice_Luxury_Minimalist_Rock_Slab_Computer_Desk_2_1920x1920_8f9b0886-e2ef-4c19-9140-ae3e2166d55a.webp",
+              "badge": "shopify://shop_images/up-to-68-off-badge.png",
+              "badge_alt": "Up to 68% off",
               "alignment": "center",
               "cta_label": "REDUCED TO CLEAR",
               "c_cta_label": "#E00000",
@@ -1915,6 +1917,8 @@
             "type": "image",
             "settings": {
               "image": "shopify://shop_images/Munich_Leisure_Swivel_Chair_2_1920x1920_7296aec5-91eb-4a61-8b8c-62c0720e508e.webp",
+              "badge": "shopify://shop_images/up-to-80-off-badge.png",
+              "badge_alt": "Up to 80% off",
               "alignment": "center",
               "cta_label": "REDUCED TO CLEAR",
               "c_cta_label": "#E00000",
@@ -1932,6 +1936,8 @@
             "type": "image",
             "settings": {
               "image": "shopify://shop_images/Asana_Rock_Plate_-_Elegant_Dining_Chairs_2_1920x1920_7a2c556c-58a5-49ad-a281-c00c81744893.webp",
+              "badge": "shopify://shop_images/up-to-78-off-badge.png",
+              "badge_alt": "Up to 78% off",
               "alignment": "center",
               "cta_label": "REDUCED TO CLEAR",
               "c_cta_label": "#E00000",
