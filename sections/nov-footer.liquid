@@ -467,7 +467,11 @@
   <div class="footer_copyright pb-sm-80">
     <div class="container">
       <div class="d-flex align-items-center {% if section.settings.currency == true %}justify-content-between{% else %}justify-content-center{% endif %} d-xs-block text-xs-center">
-        <div class="copyright mb-sm-20">{{ section.settings.copyright }}</div>
+        {%- comment -%}
+          "[year]" in the Copyright text is replaced by the current year, so the footer never shows an old year.
+        {%- endcomment -%}
+        {%- assign copyright_year = 'now' | date: '%Y' -%}
+        <div class="copyright mb-sm-20">{{ section.settings.copyright | replace: '[year]', copyright_year }}</div>
         {%- comment -%}
           Footer currency selector removed: the multi-currency script is no longer
           loaded, so the dropdown rendered empty.
@@ -592,7 +596,8 @@
     {
       "type": "text",
       "id": "copyright",
-      "label": "Copyright"
+      "label": "Copyright",
+      "info": "Write [year] where the current year should show. It changes by itself every 1 January."
     },
     {
       "type": "checkbox",
